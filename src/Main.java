@@ -106,9 +106,14 @@ public class Main {
         int entero = sc.nextInt();
         System.out.println(Arrays.toString(arrayRamdon(entero)));
 
-         */
-        int[] arrayorden = {2,8,3,4,7,357,6,432,5,757,434};
 
+        int[] arrayorden = {2,8,3,4,7,357,6,432,5,757,434};
+        System.out.println(Arrays.toString(ordenarArray(arrayorden)));
+
+         */
+
+        long bytes = 7843278444544343456L;
+        System.out.println(conversion(bytes));
     }
 
     //Ejercicio2
@@ -285,14 +290,36 @@ public class Main {
     public static int[] ordenarArray (int [] num) {
 
 
-        for (int i = 0; i < num.length ; i++) {
+        for (int i = 0; i < num.length-1 ; i++) {
+            for (int j = 0; j < num.length-1-i; j++) {
 
-
+                if (num[j] > num[j+1]){
+                    int temp=num[j];
+                    num[j]=num[j+1];
+                    num[j+1]=temp;
+                }
+            }
         }
+        return num;
+    }
+public static int conversion (long bytes){
+        long resto = 0L;
 
+        long tera = 0L;
+        long giga = 0L;
+        long mega = 0L;
+        long kylo = 0L;
 
+    for (int i = 0; i < bytes; i++) {
 
+        if (bytes >= 1000000000000L) {
+            resto = bytes % 1000000000000L;
+            resto++;
 
+        }else
     }
 
+
+        return
+}
 }
