@@ -1,3 +1,5 @@
+import com.sun.source.tree.BreakTree;
+
 import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
@@ -207,30 +209,31 @@ public class Main {
 
         int tamaño = 0;
 
-        for(int i= matrix.length-1;i >= 1;i--){
-            tamaño=tamaño + i;
+        for (int i = matrix.length - 1; i >= 1; i--) {
+            tamaño = tamaño + i;
         }
 
-        int [] numerosEncima = new int[tamaño];
+        int[] numerosEncima = new int[tamaño];
         int x = 0;
         for (int i = 0; i < matrix.length; i++) {
-            for (int j = matrix[0].length-1; j > i; j--) {
+            for (int j = matrix[0].length - 1; j > i; j--) {
                 numerosEncima[x] = matrix[i][j];
                 x++;
             }
         }
         return numerosEncima;
     }
+
     public static int[][] arrayTranspuesta(int[][] matrix) {
 
-      int filas = matrix.length;
-      int columnas = matrix[0].length;
+        int filas = matrix.length;
+        int columnas = matrix[0].length;
 
-      int [][] transpuesta = new int[columnas][filas];
+        int[][] transpuesta = new int[columnas][filas];
 
         for (int i = 0; i < filas; i++) {
             for (int j = 0; j < columnas; j++) {
-                transpuesta[j][i]=matrix[i][j];
+                transpuesta[j][i] = matrix[i][j];
             }
 
         }
@@ -238,88 +241,93 @@ public class Main {
 
         return transpuesta;
     }
+
     /*==========================================================*/
     public static int[] multiplicadoArray(int[] Array) {
 
-        int[] nuevaArray = new int [Array.length];
+        int[] nuevaArray = new int[Array.length];
         for (int i = 0; i < Array.length; i++) {
-            nuevaArray[i]= 2 * Array[i];
+            nuevaArray[i] = 2 * Array[i];
         }
 
 
-        return  nuevaArray;
+        return nuevaArray;
     }
-    public static int[] generateArray(String array) {
-       int []nuevaArray=new int[20];
 
-        if(array.equals("par")){
+    public static int[] generateArray(String array) {
+        int[] nuevaArray = new int[20];
+
+        if (array.equals("par")) {
             for (int i = 1; i < nuevaArray.length; i++) {
-                nuevaArray[i-1]=i*2;
+                nuevaArray[i - 1] = i * 2;
             }
         } else if (array.equals("impar")) {
-            for (int i =0; i < nuevaArray.length; i++) {
-                nuevaArray[i]=(i*2)+1;
+            for (int i = 0; i < nuevaArray.length; i++) {
+                nuevaArray[i] = (i * 2) + 1;
             }
         }
         return nuevaArray;
     }
 
-    public static int[] arrayInverso (int [] array) {
+    public static int[] arrayInverso(int[] array) {
 
-        for (int i = 0; i < array.length/2; i++) {
-            int temp= array[i];
-            array[i]= array[array.length-1-i];
-            array[array.length-1-i]=temp;
+        for (int i = 0; i < array.length / 2; i++) {
+            int temp = array[i];
+            array[i] = array[array.length - 1 - i];
+            array[array.length - 1 - i] = temp;
 
         }
 
         return array;
     }
 
-    public static int[] arrayRamdon (int num) {
+    public static int[] arrayRamdon(int num) {
         Random sc = new Random();
         int[] array = new int[num];
         for (int i = 0; i < array.length; i++) {
-            array[i]= sc.nextInt(100);
+            array[i] = sc.nextInt(100);
         }
 
 
         return array;
     }
 
-    public static int[] ordenarArray (int [] num) {
+    public static int[] ordenarArray(int[] num) {
 
 
-        for (int i = 0; i < num.length-1 ; i++) {
-            for (int j = 0; j < num.length-1-i; j++) {
+        for (int i = 0; i < num.length - 1; i++) {
+            for (int j = 0; j < num.length - 1 - i; j++) {
 
-                if (num[j] > num[j+1]){
-                    int temp=num[j];
-                    num[j]=num[j+1];
-                    num[j+1]=temp;
+                if (num[j] > num[j + 1]) {
+                    int temp = num[j];
+                    num[j] = num[j + 1];
+                    num[j + 1] = temp;
                 }
             }
         }
         return num;
     }
-public static int conversion (long bytes){
-        long resto = 0L;
 
-        long tera = 0L;
-        long giga = 0L;
-        long mega = 0L;
-        long kylo = 0L;
+    public static String conversion(long bytes) {
 
-    for (int i = 0; i < bytes; i++) {
+        long kilo = 1024;
+        long mega = kilo * 1024;
+        long giga = mega * 1024;
+        long tera = giga * 1024;
 
-        if (bytes >= 1000000000000L) {
-            resto = bytes % 1000000000000L;
-            resto++;
+        long tb = bytes / tera;
+        bytes %= tera;
 
-        }else
+        long gb = bytes / giga;
+        bytes %= giga;
+
+        long mb = bytes / mega;
+        bytes %= mega;
+
+        long kb = bytes / kilo;
+        bytes %= kilo;
+
+        return tb + " TB, " + gb + " GB, " + mb + " MB, " + kb + " KB y " + bytes + " bytes";
+
     }
-
-
-        return
-}
 }
